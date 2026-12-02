@@ -1,0 +1,9 @@
+# Ezovion newsletter previews
+
+Design previews of the Ezovion client newsletter, published with GitHub Pages.
+
+| Issue | Preview | Email HTML (send-ready) |
+|---|---|---|
+| ABDM, ASHA Management & EHRCON26 | [https://sundhar-uxdesign.github.io/ezovion-newsletter-preview/abdm-asha-2026/](https://sundhar-uxdesign.github.io/ezovion-newsletter-preview/abdm-asha-2026/) | [`abdm-asha-2026/newsletter-email-send.html`](abdm-asha-2026/newsletter-email-send.html) |
+
+`newsletter-email-send.html` uses full image URLs and is the file to paste into the email platform.
