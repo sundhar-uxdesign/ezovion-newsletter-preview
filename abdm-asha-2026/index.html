@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ABDM &amp; ASHA Newsletter</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+  /* Layout: a quiet review bench. Header and notes in a narrow column; the email sits on a
+     tinted stage in a true 640px desktop frame or a 375px phone frame, toggled at the top. */
+  :root {
+    --bg: #FBF9FA;
+    --surface: #FFFFFF;
+    --stage: #EEE9EC;
+    --ink: #221A1F;
+    --muted: #6E646B;
+    --line: #E4DCE1;
+    --accent: #621742;
+    --accent-ink: #FFFFFF;
+    --frame: #2A2227;
+    --font-display: 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    --font-body: 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #161114; --surface: #1F181C; --stage: #0F0B0D; --ink: #F1E9EE; --muted: #A99BA4;
+      --line: #33282E; --accent: #E3A9C8; --accent-ink: #2A0A1D; --frame: #3A3035; color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #161114; --surface: #1F181C; --stage: #0F0B0D; --ink: #F1E9EE; --muted: #A99BA4;
+    --line: #33282E; --accent: #E3A9C8; --accent-ink: #2A0A1D; --frame: #3A3035; color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 400 15px/1.6 var(--font-body); }
+  .wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+  header { padding-block: 40px 28px; border-bottom: 1px solid var(--line); }
+  .kicker { font-size: 11px; letter-spacing: .18em; text-transform: uppercase; font-weight: 600; color: var(--accent); margin: 0 0 10px; }
+  h1 { font: 600 clamp(28px, 4vw, 38px)/1.15 var(--font-display); margin: 0; text-wrap: balance; letter-spacing: -.02em; }
+  .sub { margin: 10px 0 0; color: var(--muted); max-width: 62ch; }
+
+  .bar { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; justify-content: space-between; padding-block: 18px; }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; background: var(--surface); }
+  .seg button { font: 600 13px/1 var(--font-body); color: var(--muted); background: transparent; border: 0; border-radius: 999px; padding: 9px 16px; cursor: pointer; }
+  .seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+  .seg button:focus-visible, .links a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .links { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 13px; }
+  .links a { color: var(--accent); font-weight: 600; text-decoration: none; }
+  .links a:hover { text-decoration: underline; }
+
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 32px; align-items: start; padding-block: 8px 64px; }
+  @media (max-width: 980px) { .layout { grid-template-columns: minmax(0, 1fr); } }
+
+  .stage { background: var(--stage); border-radius: 14px; padding: 32px 16px 40px; min-width: 0; display: flex; justify-content: center; }
+  .fit { position: relative; max-width: 100%; }
+  .fit iframe { display: block; border: 0; background: #EEEAEC; transform-origin: top left; }
+  .stage.is-mobile .fit { border: 10px solid var(--frame); border-radius: 36px; overflow: hidden; box-shadow: 0 18px 40px rgba(20, 10, 16, .18); }
+  .stage.is-desktop .fit { box-shadow: 0 1px 0 var(--line), 0 18px 40px rgba(20, 10, 16, .10); }
+
+  aside { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 16px); min-width: 0; }
+  aside h2 { font: 600 18px/1.3 var(--font-display); margin: 0 0 14px; letter-spacing: -.01em; }
+  .notes { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+  .notes li { padding-top: 14px; border-top: 1px solid var(--line); font-size: 14px; line-height: 1.55; color: var(--muted); }
+  .notes b { display: block; color: var(--ink); font-weight: 600; margin-bottom: 2px; }
+  .meta { margin-top: 24px; padding: 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); font-size: 13px; color: var(--muted); }
+  .meta dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 14px; margin: 0; }
+  .meta dt { color: var(--ink); font-weight: 600; }
+  .meta dd { margin: 0; overflow-wrap: anywhere; }
+  @media (max-width: 980px) { aside { position: static; } }
+  @media (prefers-reduced-motion: no-preference) { .fit { transition: width .25s ease; } }
+</style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <p class="kicker">Ezovion &middot; Client newsletter &middot; December 2026</p>
+      <h1>ABDM &amp; ASHA Newsletter</h1>
+      <p class="sub">Email design for team review: ABDM integration, the ASHA referral workflow, our EHRCON26 sponsorship and the cricket match. Switch between desktop and phone to check both layouts.</p>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <div class="bar">
+      <div class="seg" role="group" aria-label="Preview size">
+        <button type="button" id="btn-desktop" data-mode="desktop" aria-pressed="true">Desktop &middot; 640px</button>
+        <button type="button" id="btn-mobile" data-mode="mobile" aria-pressed="false">Phone &middot; 375px</button>
+      </div>
+      <div class="links">
+        <a href="newsletter-email.html" target="_blank" rel="noopener">Open the email on its own</a>
+      </div>
+    </div>
+
+    <div class="layout">
+      <div class="stage is-desktop" id="stage">
+        <div class="fit" id="fit">
+          <iframe id="mail" src="newsletter-email.html" title="Ezovion newsletter email preview" width="680" height="1200" loading="eager"></iframe>
+        </div>
+      </div>
+
+      <aside>
+        <h2>What changed from the last issue</h2>
+        <ul class="notes">
+          <li><b>Content as supplied</b>Every line comes from the source document, in its order. Headings written as &ldquo;Label: Headline&rdquo; are set as a small label above the headline.</li>
+          <li><b>Typographic hero</b>Headline and intro on brand plum, with arc artwork drawn from the ABDM mark instead of a stock photo.</li>
+          <li><b>Letter, not a card</b>The CGO message gets a portrait, a larger opening paragraph and a sign-off, set like an editorial foreword.</li>
+          <li><b>Features in two layouts</b>The first four features sit in an open grid; the five ASHA features run down a timeline; Secure Data closes the section.</li>
+          <li><b>Outcomes as four panels</b>Heading across the full width and the four benefits in a two-by-two grid of white panels, so no empty column is left beside the heading.</li>
+          <li><b>openEHR Events on a dark band</b>The same arc artwork as the hero behind the event copy and both event photos.</li>
+          <li><b>Cricket mosaic</b>Five photos: a lead group shot plus three trophy moments. The duplicate photo and the Rubik&rsquo;s cube photo are left out.</li>
+          <li><b>Client quote on a dark band</b>The testimonial sits on dark plum, with small translucent gold quote marks before and after the client&rsquo;s words.</li>
+          <li><b>Lighter close</b>Publications as a two-column reading list, the partner strip with the ABDM mark added, and a charcoal footer as in the last issue.</li>
+        </ul>
+        <div class="meta">
+          <dl>
+            <dt>Width</dt><dd>640px desktop, single column under 660px</dd>
+            <dt>Type</dt><dd>Inter throughout, falling back to Arial in Gmail and Outlook</dd>
+            <dt>Images</dt><dd>2&times; retina, 19 files, about 565&nbsp;KB total. Email HTML is 52&nbsp;KB, well under Gmail&rsquo;s clipping limit</dd>
+          </dl>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+<script>
+(function () {
+  var stage = document.getElementById('stage');
+  var fit = document.getElementById('fit');
+  var frame = document.getElementById('mail');
+  var modes = { desktop: 680, mobile: 375 };
+  var mode = 'desktop';
+
+  function contentHeight() {
+    try {
+      var d = frame.contentDocument;
+      return d ? Math.max(d.documentElement.scrollHeight, d.body ? d.body.scrollHeight : 0) : 0;
+    } catch (e) { return 0; }
+  }
+
+  function layout() {
+    var w = modes[mode];
+    var border = mode === 'mobile' ? 20 : 0;
+    var avail = stage.clientWidth - 32 - border;
+    var scale = Math.min(1, avail / w);
+    frame.style.width = w + 'px';
+    var h = contentHeight();
+    if (h > 0) {
+      frame.style.height = h + 'px';
+      frame.setAttribute('scrolling', 'no');
+    } else {
+      h = Math.round(window.innerHeight * 0.8);
+      frame.style.height = h + 'px';
+    }
+    frame.style.transform = scale < 1 ? 'scale(' + scale + ')' : 'none';
+    fit.style.width = Math.round(w * scale + border) + 'px';
+    fit.style.height = Math.round(h * scale + border) + 'px';
+  }
+
+  function setMode(m) {
+    mode = m;
+    stage.className = 'stage is-' + m;
+    document.querySelectorAll('.seg button').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.dataset.mode === m));
+    });
+    frame.style.height = '1200px';
+    requestAnimationFrame(function () { layout(); setTimeout(layout, 400); });
+  }
+
+  document.querySelectorAll('.seg button').forEach(function (b) {
+    b.addEventListener('click', function () { setMode(b.dataset.mode); });
+  });
+  frame.addEventListener('load', function () {
+    layout();
+    setTimeout(layout, 600);
+    setTimeout(layout, 1500);
+  });
+  window.addEventListener('resize', layout);
+  layout();
+})();
+</script>
+</body>
+</html>
