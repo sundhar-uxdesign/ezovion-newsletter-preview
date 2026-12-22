@@ -555,11 +555,11 @@ section,footer{scroll-margin-top:var(--head-h)}
 .hero .b2{width:min(520px,70vw);aspect-ratio:1;left:-10%;bottom:-30%;background:radial-gradient(circle,#4B49C8,transparent 66%);opacity:.65;animation-duration:24s}
 .hero .b3{width:min(380px,50vw);aspect-ratio:1;right:30%;bottom:-22%;background:radial-gradient(circle,#FFB627,transparent 66%);opacity:.3;animation-duration:28s}
 @keyframes drift{0%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(40px,-30px,0) scale(1.08)}100%{transform:translate3d(-30px,24px,0) scale(.95)}}
+.hero .blob{animation:none;will-change:auto}
 .ribbons{position:absolute;inset:0;width:100%;height:100%;max-width:none}
 .ribbons .rb{fill:none;stroke:url(#rbGrad);stroke-width:1.1}
-.ribbons .rp{fill:none;stroke:#FFD48A;stroke-width:2.2;stroke-linecap:round;stroke-dasharray:.05 .95;animation:flow 9s linear infinite;opacity:.9}
+.ribbons .rp{fill:none;stroke:#fff;stroke-width:1.1;stroke-linecap:round;stroke-dasharray:.05 .95;animation:flow 9s linear infinite;opacity:.7}
 @keyframes flow{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-.spot{position:absolute;inset:0;background:radial-gradient(520px circle at var(--mx,72%) var(--my,40%),rgba(255,255,255,.08),transparent 60%);transition:background .2s}
 
 .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:clamp(32px,5vw,80px);align-items:center}
 .hero-copy{display:flex;flex-direction:column;align-items:flex-start;gap:var(--gap)}
@@ -605,9 +605,6 @@ section,footer{scroll-margin-top:var(--head-h)}
 .phone-val span{font-size:16px;font-weight:550;letter-spacing:0;color:var(--ink-3);-webkit-text-fill-color:var(--ink-3)}
 .phone-sent{display:flex;gap:8px;align-items:flex-start;margin-top:8px;font-size:14px;font-weight:650;color:var(--green-800);line-height:1.35}
 .phone-sent .ico{width:18px;height:18px;margin-top:1px;padding:2px;border-radius:50%;background:var(--green-100)}
-.sync{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:3;max-width:none}
-.sync-b{fill:none;stroke:rgba(255,212,138,.75);stroke-width:1.6;stroke-dasharray:3 5}
-.sync-p{fill:none;stroke:#FFB627;stroke-width:4;stroke-linecap:round;stroke-dasharray:.12 .88;animation:flow 2.2s linear infinite;filter:drop-shadow(0 0 4px rgba(255,182,39,.9))}
 .fi{position:absolute;z-index:4;width:50px;height:50px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(145deg,rgba(84,26,64,.75),rgba(43,42,107,.6));border:1px solid rgba(255,255,255,.28);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 18px 36px -14px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.2);animation:bob 7s ease-in-out infinite}
 .fi .ico{width:22px;height:22px}
 .fi1{left:-8px;top:34%;color:#FFD27A}
@@ -620,8 +617,6 @@ section,footer{scroll-margin-top:var(--head-h)}
 .js .hero-visual.hero-in > .hv-tilt{opacity:1;transform:perspective(1400px) rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg));animation:none}
 .js .hero-visual.hero-in .ehr{animation:rise 1s var(--ease) .25s forwards;opacity:0;transform:translateY(26px)}
 .js .hero-visual.hero-in .phone{animation:rise 1s var(--ease) .55s forwards;opacity:0;transform:translateY(26px)}
-.js .hero-visual.hero-in .sync{animation:fade .8s ease 1.6s backwards}
-@keyframes fade{from{opacity:0}}
 
 @media (min-width:1600px){.phone{width:236px}}
 @media (max-width:1023px){
@@ -633,7 +628,6 @@ section,footer{scroll-margin-top:var(--head-h)}
   .phone{position:relative;width:100%;margin-top:14px;border-radius:28px}
   .hero-cap{position:static;display:block;margin-top:12px}
   .ehr{padding:16px}
-  .sync{display:none}
   .fi1{left:-6px;top:auto;bottom:40%}
   .fi2{right:-6px;top:0}
   .fi3{display:none}
@@ -699,25 +693,24 @@ section,footer{scroll-margin-top:var(--head-h)}
    Whole body
    ========================================================================== */
 .care{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(135deg,#FCEFF5 0%,#F8E3EE 48%,#EEE8FA 100%)}
-.care::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(760px 560px at 18% 40%,rgba(255,255,255,.85),transparent 68%),radial-gradient(520px 420px at 100% 100%,rgba(124,122,240,.16),transparent 70%)}
+.care::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(520px 420px at 100% 100%,rgba(124,122,240,.16),transparent 70%)}
 .care-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"fig ." "fig head" "fig ctrl" "fig .";grid-template-rows:1fr auto auto 1fr;column-gap:clamp(32px,5vw,88px);row-gap:var(--gap);align-items:start}
 .care-head{grid-area:head;display:flex;flex-direction:column;gap:clamp(10px,1.8vh,16px)}
 .care-head p{font-size:var(--lead);color:var(--ink-2);line-height:1.55}
 .care-fig{grid-area:fig;display:flex;justify-content:center;align-self:center}
 .care-ctrl{grid-area:ctrl;display:flex;flex-direction:column;gap:clamp(12px,2vh,18px)}
 
-.stage{position:relative;container-type:inline-size;width:min(100%,520px);aspect-ratio:640/880;border-radius:30px;background:
-  radial-gradient(60% 46% at 50% 36%,#fff 0%,rgba(255,255,255,0) 100%),
-  linear-gradient(180deg,#FFFFFF 0%,#FBF0F5 100%);
-  border:1px solid rgba(255,255,255,.9);box-shadow:0 40px 80px -40px rgba(58,15,42,.38),0 2px 0 rgba(255,255,255,.8) inset,0 0 0 1px rgba(163,42,102,.07)}
+/* the figure sits straight on the section background, no card; a soft tinted glow behind it lets the pale body stand out */
+.stage{position:relative;container-type:inline-size;width:min(100%,520px);aspect-ratio:640/880}
+.stage::before{content:"";position:absolute;left:-4%;right:-4%;top:6%;height:72%;border-radius:50%;background:radial-gradient(closest-side,rgba(194,67,127,.2),rgba(124,122,240,.1) 62%,transparent);pointer-events:none}
 @media (min-width:1024px){
   .care{--stage-w:min(560px,calc((100svh - var(--head-h) - 2 * var(--pad-y)) * .7273),42vw)}
   .care-grid{grid-template-columns:var(--stage-w) minmax(0,1fr)}
   .stage{width:var(--stage-w)}
 }
-.stage-grid{position:absolute;inset:0;border-radius:inherit;background-image:linear-gradient(rgba(58,15,42,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(58,15,42,.045) 1px,transparent 1px);background-size:8.333% 6.06%;background-position:center;mask-image:radial-gradient(ellipse 60% 55% at 50% 45%,#000 30%,transparent 80%);-webkit-mask-image:radial-gradient(ellipse 60% 55% at 50% 45%,#000 30%,transparent 80%);pointer-events:none}
+.stage-grid{display:none;position:absolute;inset:0;border-radius:inherit;background-image:linear-gradient(rgba(58,15,42,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(58,15,42,.045) 1px,transparent 1px);background-size:8.333% 6.06%;background-position:center;mask-image:radial-gradient(ellipse 60% 55% at 50% 45%,#000 30%,transparent 80%);-webkit-mask-image:radial-gradient(ellipse 60% 55% at 50% 45%,#000 30%,transparent 80%);pointer-events:none}
 .body-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;max-width:none}
-.body-svg .halo circle{fill:none;stroke:rgba(163,42,102,.08);stroke-width:1}
+.body-svg .halo circle{fill:none;stroke:rgba(163,42,102,.14);stroke-width:1}
 .body-svg .halo circle:nth-child(2){stroke-dasharray:2 6}
 .b-detail{fill:none;stroke:#D9B3C6;stroke-width:1.1;stroke-linecap:round}
 .b-faint{fill:rgba(163,42,102,.035);stroke:rgba(163,42,102,.16);stroke-width:1;stroke-dasharray:3 4}
@@ -965,11 +958,7 @@ section,footer{scroll-margin-top:var(--head-h)}
 .features{background:linear-gradient(180deg,#F8F6FC 0%,#FFFFFF 55%,#FDF5F9 100%)}
 .feat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vh,20px);margin-top:var(--gap)}
 .feat{position:relative;isolation:isolate;overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:20px;padding:clamp(16px,2.6vh,26px) 22px;display:flex;flex-direction:column;gap:clamp(10px,1.8vh,16px);transition:border-color .3s,box-shadow .35s var(--ease),transform .35s var(--ease)}
-.feat::before{content:"";position:absolute;right:-80px;top:-80px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(236,94,156,.16),transparent 70%);z-index:-1;transition:transform .6s var(--ease)}
-.feat:nth-child(3n+2)::before{background:radial-gradient(circle,rgba(124,122,240,.18),transparent 70%)}
-.feat:nth-child(3n)::before{background:radial-gradient(circle,rgba(255,182,39,.2),transparent 70%)}
 .feat:hover{border-color:#E7CDDA;box-shadow:var(--sh-2);transform:translateY(-3px)}
-.feat:hover::before{transform:scale(1.5)}
 .feat-top{display:flex;align-items:center;gap:14px}
 .feat-ico{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:var(--g-mag);color:#fff;flex:none;box-shadow:0 10px 22px -10px rgba(163,42,102,.8)}
 .feat:nth-child(3n+2) .feat-ico{background:var(--g-cool);box-shadow:0 10px 22px -10px rgba(91,89,214,.8)}
@@ -1101,7 +1090,7 @@ label.opt:hover{border-color:var(--mag-500);transform:translateY(-1px);box-shado
   .js [data-reveal]{opacity:1;translate:none}
   .js .hero-in > *,.js .hero-visual.hero-in .ehr,.js .hero-visual.hero-in .phone{opacity:1;transform:none}
   .js .trace{stroke-dashoffset:0}
-  .ribbons .rp,.ray-p,.sync-p{display:none}
+  .ribbons .rp,.ray-p{display:none}
 }
 </style>
 </head>
@@ -1200,7 +1189,6 @@ label.opt:hover{border-color:var(--mag-500);transform:translateY(-1px);box-shado
       </defs>
       <g id="ribbonLines"></g>
     </svg>
-    <i class="spot"></i>
   </div>
   <div class="wrap hero-grid">
     <div class="hero-copy hero-in">
@@ -1250,7 +1238,6 @@ label.opt:hover{border-color:var(--mag-500);transform:translateY(-1px);box-shado
         <div class="phone-val">126 <span>mg/dL</span></div>
         <div class="phone-sent"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Sent from her meter to your EHR</span></div>
       </div>
-      <svg class="sync" id="sync" aria-hidden="true" focusable="false"><path class="sync-b"/><path class="sync-p" pathLength="1"/></svg>
       <span class="fi fi1" aria-hidden="true"><svg class="ico"><use href="#i-drop"/></svg></span>
       <span class="fi fi2" aria-hidden="true"><svg class="ico"><use href="#i-heart"/></svg></span>
       <span class="fi fi3" aria-hidden="true"><svg class="ico"><use href="#i-activity"/></svg></span>
@@ -1721,7 +1708,7 @@ label.opt:hover{border-color:var(--mag-500);transform:translateY(-1px);box-shado
   setTimeout(function () { document.querySelector('.trace').classList.add('is-drawn'); }, 120);
 
   /* ------------------------------------------------------------------
-     Hero art: flowing ribbon lines, pointer parallax, phone-to-chart sync line
+     Hero art: flowing ribbon lines and a slight pointer tilt
      ------------------------------------------------------------------ */
   var NS = 'http://www.w3.org/2000/svg';
   (function ribbons() {
@@ -1747,26 +1734,11 @@ label.opt:hover{border-color:var(--mag-500);transform:translateY(-1px);box-shado
       pr = requestAnimationFrame(function () {
         pr = 0;
         var r = hero.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-        hero.style.setProperty('--mx', (x * 100).toFixed(1) + '%');
-        hero.style.setProperty('--my', (y * 100).toFixed(1) + '%');
         tilt.style.setProperty('--ry', ((x - 0.5) * 7).toFixed(2) + 'deg');
         tilt.style.setProperty('--rx', ((0.5 - y) * 5).toFixed(2) + 'deg');
       });
     });
     hero.addEventListener('pointerleave', function () { tilt.style.setProperty('--ry', '0deg'); tilt.style.setProperty('--rx', '0deg'); });
-  }
-
-  // a dashed line carries the reading from the phone to the last point on the chart
-  function drawSync() {
-    var svg = $('sync'); if (!svg || getComputedStyle(svg).display === 'none') return;
-    var box = tilt.getBoundingClientRect(), ph = document.querySelector('.phone').getBoundingClientRect();
-    var end = document.querySelector('.chart .end-ring').getBBox(), chart = document.querySelector('.chart').getBoundingClientRect();
-    var k = chart.width / 560;
-    var ex = chart.left - box.left + (end.x + end.width / 2) * k, ey = chart.top - box.top + (end.y + end.height / 2) * k;
-    // leaves the phone's left edge, sweeps out and up, and lands on the point from the left
-    var sx = ph.left - box.left - 2, sy = ph.top - box.top + ph.height * 0.42;
-    var d = 'M' + sx.toFixed(1) + ' ' + sy.toFixed(1) + 'C' + (sx - 90).toFixed(1) + ' ' + sy.toFixed(1) + ' ' + (ex - 120).toFixed(1) + ' ' + ey.toFixed(1) + ' ' + (ex - 12).toFixed(1) + ' ' + ey.toFixed(1);
-    svg.querySelectorAll('path').forEach(function (p) { p.setAttribute('d', d); });
   }
 
   /* ------------------------------------------------------------------
@@ -2021,7 +1993,7 @@ label.opt:hover{border-color:var(--mag-500);transform:translateY(-1px);box-shado
      First render
      ------------------------------------------------------------------ */
   renderStep(false); renderArea(false); renderLang(false); renderSign(); renderPrice(); renderForm();
-  var redraw = function () { drawSync(); drawRays(); };
+  var redraw = function () { drawRays(); };
   var rt = 0;
   window.addEventListener('resize', function () { placeThumb(langSeg); placeThumb($('billSeg')); clearTimeout(rt); rt = setTimeout(redraw, 120); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { placeThumb(langSeg); placeThumb($('billSeg')); positionStepFill(); redraw(); });
