@@ -25,9 +25,9 @@
     .outer { padding: 0 !important; }
     .container { width: 100% !important; max-width: 100% !important; }
     .stack { display: block !important; width: 100% !important; box-sizing: border-box !important; }
-    .logo { padding: 24px 24px 20px !important; }
-    .head { padding: 8px 24px 32px !important; }
-    .h1 { font-size: 24px !important; line-height: 32px !important; }
+    .desk { display: none !important; }
+    .phone { display: block !important; max-height: none !important; overflow: visible !important; }
+    .phone img { display: block !important; width: 100% !important; height: auto !important; }
     .letter { padding: 40px 24px 40px !important; }
     .hello { padding: 0 0 20px !important; }
     .wide-only { display: none !important; }
@@ -56,35 +56,23 @@
 <!--[if mso]><table role="presentation" width="640" align="center" cellpadding="0" cellspacing="0" border="0"><tr><td><![endif]-->
 <table role="presentation" class="container" width="640" cellpadding="0" cellspacing="0" border="0" style="width:640px;max-width:640px;margin:0 auto;">
 
-  <!-- ============ LOGO ============ -->
+  <!-- ============ BANNER ============ -->
+  <!-- One picture, cut in two through the white area so the logo can link to the website. Colour starts at the
+       bottom and ends in white at the top. Phones swap to their own composition; the alt text carries the words. -->
   <tr>
-    <td class="logo" bgcolor="#FFFFFF" align="left" style="background:#FFFFFF;padding:34px 40px 30px;">
-      <a href="https://www.ezovion.com/" target="_blank"><img src="assets/ezovion-logo.png" width="180" height="53" alt="Ezovion, Intelligent Healthcare" style="display:block;width:180px;height:auto;border:0;"></a>
+    <td bgcolor="#FFFFFF" align="left" style="background:#FFFFFF;font-size:0;line-height:0;">
+      <div class="desk">
+        <a href="https://www.ezovion.com/" target="_blank"><img src="assets/banner-logo.png" width="640" height="100" alt="Ezovion, Intelligent Healthcare" style="display:block;width:640px;height:auto;border:0;"></a>
+        <h1 style="margin:0;font-family:'Inter','Helvetica Neue',Helvetica,Arial,sans-serif;font-size:32px;line-height:42px;font-weight:600;color:#42102D;"><img src="assets/banner-heading.jpg" width="640" height="480" alt="Welcoming 2027 | A Year of New Possibilities" style="display:block;width:640px;height:auto;border:0;"></h1>
+      </div>
+      <!--[if !mso]><!-->
+      <div class="phone" style="display:none;max-height:0;overflow:hidden;mso-hide:all;font-size:0;line-height:0;">
+        <a href="https://www.ezovion.com/" target="_blank"><img src="assets/banner-phone-logo.png" width="100%" alt="Ezovion, Intelligent Healthcare" style="display:none;border:0;mso-hide:all;"></a>
+        <h1 style="margin:0;font-family:'Inter','Helvetica Neue',Helvetica,Arial,sans-serif;font-size:24px;line-height:32px;font-weight:600;color:#42102D;"><img src="assets/banner-phone-heading.jpg" width="100%" alt="Welcoming 2027 | A Year of New Possibilities" style="display:none;border:0;mso-hide:all;"></h1>
+      </div>
+      <!--<![endif]-->
     </td>
   </tr>
-
-  <!-- ============ HEADING ============ -->
-  <!-- The heading is an image so its lettering looks the same in every inbox; alt text carries the words.
-       The gold rule in the picture is the "|" of the title. -->
-  <tr>
-    <td class="head" bgcolor="#FFFFFF" align="left" style="background:#FFFFFF;padding:14px 40px 42px;">
-      <h1 class="h1" style="margin:0;font-family:'Inter','Helvetica Neue',Helvetica,Arial,sans-serif;font-size:32px;line-height:42px;font-weight:600;color:#42102D;"><img src="assets/heading.png" width="560" height="89" alt="Welcoming 2027 | A Year of New Possibilities" class="img-fluid" style="display:block;width:100%;max-width:560px;height:auto;border:0;"></h1>
-    </td>
-  </tr>
-
-  <!-- ============ 2 0 2 7 ============ -->
-  <!-- Two pictures side by side; on phones they stack, so the year reads two by two. -->
-  <tr>
-    <td style="padding:0;">
-      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
-        <tr>
-          <td class="stack" width="50%" bgcolor="#621742" style="background:#621742;font-size:0;line-height:0;"><img src="assets/tiles-20.jpg" width="320" height="240" alt="" class="img-fluid" style="display:block;width:100%;max-width:320px;height:auto;border:0;"></td>
-          <td class="stack" width="50%" bgcolor="#42102D" style="background:#42102D;font-size:0;line-height:0;"><img src="assets/tiles-27.jpg" width="320" height="240" alt="" class="img-fluid" style="display:block;width:100%;max-width:320px;height:auto;border:0;"></td>
-        </tr>
-      </table>
-    </td>
-  </tr>
-
   <!-- ============ LETTER, TWO COLUMNS ============ -->
   <tr>
     <td class="letter" bgcolor="#FFFFFF" style="background:#FFFFFF;padding:52px 40px 52px;">
@@ -106,9 +94,9 @@
   </tr>
 
   <!-- ============ WISH ============ -->
-  <!-- The rings are a background image on solid plum; where background images are blocked the band stays plum. -->
+  <!-- The fine lines are a background image on solid plum; where background images are blocked the band stays plum. -->
   <tr>
-    <td class="close" bgcolor="#621742" background="assets/closing-bg.jpg" align="left" style="background-color:#621742;background-image:url('assets/closing-bg.jpg');background-size:cover;background-position:right bottom;background-repeat:no-repeat;padding:52px 40px 54px;font-family:'Inter','Helvetica Neue',Helvetica,Arial,sans-serif;">
+    <td class="close" bgcolor="#621742" background="assets/closing-lines.jpg" align="left" style="background-color:#621742;background-image:url('assets/closing-lines.jpg');background-size:cover;background-position:right bottom;background-repeat:no-repeat;padding:52px 40px 54px;font-family:'Inter','Helvetica Neue',Helvetica,Arial,sans-serif;">
       <p class="wish-text" style="margin:0;max-width:480px;font-size:24px;line-height:35px;font-weight:500;letter-spacing:-0.3px;color:#FFFFFF;">Here's to a year of bold aspirations, meaningful progress and extraordinary&nbsp;achievements!</p>
       <h2 style="margin:28px 0 0;font-size:30px;line-height:38px;font-weight:600;color:#F0B45F;"><img src="assets/happy-new-year.png" width="420" height="40" alt="Happy New Year 2027!" style="display:block;width:420px;max-width:100%;height:auto;border:0;"></h2>
     </td>
